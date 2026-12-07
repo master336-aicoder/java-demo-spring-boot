@@ -1,78 +1,79 @@
 === 启动（application.yml 已配置 debug: true 开启条件评估报告）===
-pid=81683
+pid=82699
 应用已就绪
 
 ############ 1. 启动事件完整时序 ############
-c.e.b.extension.StartupEventListener - [启动事件] ApplicationEnvironmentPreparedEvent  cost=471ms  Environment 就绪，activeProfiles=[dev], propertySources=11
-c.e.b.extension.StartupEventListener - [启动事件] ApplicationContextInitializedEvent  cost=555ms  容器已创建: AnnotationConfigServletWebServerApplicationContext, Bean 定义数=5
-c.e.b.extension.StartupEventListener - [启动事件] ApplicationPreparedEvent  cost=613ms  上下文已 refresh，Bean 定义数=6，但单例尚未全部实例化
-c.e.b.extension.StartupEventListener - [启动事件] ServletWebServerInitializedEvent  cost=2967ms  Web 服务器已初始化（Tomcat 已就绪，开始接受请求）
-c.e.b.extension.StartupEventListener - [启动事件] ContextRefreshedEvent  cost=2968ms  上下文 refresh 完成: org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@d41f816
-c.e.b.extension.StartupEventListener - [启动事件] ApplicationStartedEvent  cost=2994ms  单例已实例化完毕，Runner 即将执行
-c.e.b.extension.StartupEventListener - [启动事件] AvailabilityChangeEvent  cost=3071ms  
-c.e.b.extension.StartupEventListener - [启动事件] ApplicationReadyEvent  cost=3076ms  应用就绪，Runner 已执行完毕，可以接受外部流量
-c.e.b.extension.StartupEventListener - [启动事件] AvailabilityChangeEvent  cost=3077ms  
+c.e.b.extension.StartupEventListener - [启动事件] ApplicationEnvironmentPreparedEvent  cost=456ms  Environment 就绪，activeProfiles=[dev], propertySources=11
+c.e.b.extension.StartupEventListener - [启动事件] ApplicationContextInitializedEvent  cost=536ms  容器已创建: AnnotationConfigServletWebServerApplicationContext, Bean 定义数=5
+c.e.b.extension.StartupEventListener - [启动事件] ApplicationPreparedEvent  cost=594ms  上下文已 refresh，Bean 定义数=6，但单例尚未全部实例化
+c.e.b.extension.StartupEventListener - [启动事件] ServletWebServerInitializedEvent  cost=2990ms  Web 服务器已初始化（Tomcat 已就绪，开始接受请求）
+c.e.b.extension.StartupEventListener - [启动事件] ContextRefreshedEvent  cost=2991ms  上下文 refresh 完成: org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@d41f816
+c.e.b.extension.StartupEventListener - [启动事件] ApplicationStartedEvent  cost=3022ms  单例已实例化完毕，Runner 即将执行
+c.e.b.extension.StartupEventListener - [启动事件] AvailabilityChangeEvent  cost=3131ms  
+c.e.b.extension.StartupEventListener - [启动事件] ApplicationReadyEvent  cost=3136ms  应用就绪，Runner 已执行完毕，可以接受外部流量
+c.e.b.extension.StartupEventListener - [启动事件] AvailabilityChangeEvent  cost=3137ms  
 
 ############ 2. 环境后置处理器（PropertySource 注入）############
+[EnvironmentPostProcessor] 已注入 PropertySource 'demoEnvironmentPostProcessor'，当前 PropertySource 顺序: [demoEnvironmentPostProcessor, configurationProperties, commandLineArgs, servletConfigInitParams, servletContextInitParams, systemProperties, systemEnvironment, random, Config resource 'class path resource [application-dev.yml]' via location 'optional:classpath:/', Config resource 'class path resource [application.yml]' via location 'optional:classpath:/', defaultProperties]
 
 ############ 3. 上下文初始化器 ############
-22:15:10.101 INFO  [main] c.e.b.e.DemoContextInitializer - [ApplicationContextInitializer] 容器初始化：class=AnnotationConfigServletWebServerApplicationContext, id=java-demo-spring-boot, activeProfiles=[dev], 此时 Bean 定义数=5
+22:22:48.533 INFO  [main] c.e.b.e.DemoContextInitializer - [ApplicationContextInitializer] 容器初始化：class=AnnotationConfigServletWebServerApplicationContext, id=java-demo-spring-boot, activeProfiles=[dev], 此时 Bean 定义数=5
 
 ############ 4. Bean 定义注册后置处理器 ############
-22:15:11.139 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [BeanDefinitionRegistryPostProcessor] 阶段1 注册前，已有 Bean 定义数=286，activeProfiles=[dev]
-22:15:11.139 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [BeanDefinitionRegistryPostProcessor] 阶段1 注册后，Bean 定义数=287
-22:15:11.201 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [BeanDefinitionRegistryPostProcessor] 阶段2，Bean 定义总数=287，自定义 Starter 自动配置是否已注册=true，AutoConfiguration 类型 Bean 数=0
-22:15:12.436 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [DynamicBean] 实例化（由 BeanDefinitionRegistryPostProcessor 动态注册）
+22:22:49.608 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [BeanDefinitionRegistryPostProcessor] 阶段1 注册前，已有 Bean 定义数=286，activeProfiles=[dev]
+22:22:49.608 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [BeanDefinitionRegistryPostProcessor] 阶段1 注册后，Bean 定义数=287
+22:22:49.676 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [BeanDefinitionRegistryPostProcessor] 阶段2，Bean 定义总数=287，自定义 Starter 自动配置是否已注册=true，AutoConfiguration 类型 Bean 数=0
+22:22:50.934 INFO  [main] c.e.b.e.DemoBeanDefinitionRegistryPostProcessor - [DynamicBean] 实例化（由 BeanDefinitionRegistryPostProcessor 动态注册）
 
 ############ 5. Bean 工厂后置处理器 ############
-22:15:11.218 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] 开始处理，此时 Bean 定义总数=287
-22:15:11.218 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'applicationTaskExecutor' 原本是懒加载，改为立即初始化
-22:15:11.218 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'mvcHandlerMappingIntrospector' 原本是懒加载，改为立即初始化
-22:15:11.218 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'restTemplateBuilderConfigurer' 原本是懒加载，改为立即初始化
-22:15:11.218 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'restTemplateBuilder' 原本是懒加载，改为立即初始化
-22:15:11.218 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] 容器中 AutoConfiguration 类型的 Bean 共 0 个: []
+22:22:49.695 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] 开始处理，此时 Bean 定义总数=287
+22:22:49.695 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'applicationTaskExecutor' 原本是懒加载，改为立即初始化
+22:22:49.695 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'mvcHandlerMappingIntrospector' 原本是懒加载，改为立即初始化
+22:22:49.695 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'restTemplateBuilderConfigurer' 原本是懒加载，改为立即初始化
+22:22:49.695 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] Bean 'restTemplateBuilder' 原本是懒加载，改为立即初始化
+22:22:49.696 INFO  [main] c.e.b.e.DemoBeanFactoryPostProcessor - [BeanFactoryPostProcessor] 容器中 AutoConfiguration 类型的 Bean 共 0 个: []
 
 ############ 6. Bean 生命周期 ############
-22:15:11.772 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 1. 实例化：构造器执行（依赖尚未注入）
-22:15:11.779 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 2. 属性填充：setter 注入完成，injectedValue=value-from-application-yml
-22:15:11.779 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 3. Aware 回调：ApplicationContextAware，此时 Bean 定义数=288，容器类型=AnnotationConfigServletWebServerApplicationContext
-22:15:11.780 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 5. 初始化：@PostConstruct 执行，可访问 Environment: server.port=18081
+22:22:50.274 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 1. 实例化：构造器执行（依赖尚未注入）
+22:22:50.281 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 2. 属性填充：setter 注入完成，injectedValue=value-from-application-yml
+22:22:50.282 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 3. Aware 回调：ApplicationContextAware，此时 Bean 定义数=288，容器类型=AnnotationConfigServletWebServerApplicationContext
+22:22:50.283 INFO  [main] c.e.boot.extension.LifecycleBean - [生命周期] 5. 初始化：@PostConstruct 执行，可访问 Environment: server.port=18081
 
 ############ 7. 自动装配 ############
-22:15:11.785 INFO  [main] c.e.s.a.GreetingAutoConfiguration - [自动装配] 创建 GreetingService，prefix=Hello, suffix=!, names=[dev-world, dev-spring]
+22:22:50.288 INFO  [main] c.e.s.a.GreetingAutoConfiguration - [自动装配] 创建 GreetingService，prefix=Hello, suffix=!, names=[dev-world, dev-spring]
 
 ############ 8. Runner ############
-22:15:11.786 INFO  [main] c.e.b.e.DemoBeanPostProcessor - [BeanPostProcessor] 初始化前: beanName=demoApplicationRunner, class=DemoApplicationRunner
-22:15:11.786 INFO  [main] c.e.b.e.DemoBeanPostProcessor - [BeanPostProcessor] 初始化后: beanName=demoApplicationRunner, class=DemoApplicationRunner
-22:15:12.624 INFO  [main] c.e.b.e.DemoApplicationRunner - [ApplicationRunner] 启动参数: [server.port]
-22:15:12.624 INFO  [main] c.e.b.e.DemoApplicationRunner - [ApplicationRunner] 非选项参数: []
-22:15:12.625 INFO  [main] c.e.b.e.DemoApplicationRunner - [ApplicationRunner] 端口参数值: [18081]
-22:15:12.625 INFO  [main] c.e.b.e.DemoApplicationRunner - [CommandLineRunner] 原始命令行参数: [--server.port=18081]
-22:15:12.626 INFO  [main] c.e.b.e.DemoApplicationRunner - [CommandLineRunner] Starter 生成的问候语: [Hello, dev-world!, Hello, dev-spring!]
+22:22:50.289 INFO  [main] c.e.b.e.DemoBeanPostProcessor - [BeanPostProcessor] 初始化前: beanName=demoApplicationRunner, class=DemoApplicationRunner
+22:22:50.289 INFO  [main] c.e.b.e.DemoBeanPostProcessor - [BeanPostProcessor] 初始化后: beanName=demoApplicationRunner, class=DemoApplicationRunner
+22:22:51.135 INFO  [main] c.e.b.e.DemoApplicationRunner - [ApplicationRunner] 启动参数: [server.port]
+22:22:51.136 INFO  [main] c.e.b.e.DemoApplicationRunner - [ApplicationRunner] 非选项参数: []
+22:22:51.136 INFO  [main] c.e.b.e.DemoApplicationRunner - [ApplicationRunner] 端口参数值: [18081]
+22:22:51.136 INFO  [main] c.e.b.e.DemoApplicationRunner - [CommandLineRunner] 原始命令行参数: [--server.port=18081]
+22:22:51.137 INFO  [main] c.e.b.e.DemoApplicationRunner - [CommandLineRunner] Starter 生成的问候语: [Hello, dev-world!, Hello, dev-spring!]
 
 ############ 9. 启动耗时（ApplicationStartup）############
-22:15:12.627 INFO  [main] c.e.b.extension.StartupStepAnalyzer - ========== 启动阶段耗时明细（Boot 内置 BufferingApplicationStartup 采集）==========
-22:15:12.630 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   2379 ms  |  spring.context.refresh
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   1082 ms  |  spring.context.beans.post-process
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   909 ms  |  spring.context.beandef-registry.post-process
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   896 ms  |  spring.context.config-classes.parse
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   501 ms  |  spring.boot.webserver.create
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   349 ms  |  spring.boot.application.environment-prepared
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   162 ms  |  spring.beans.instantiate
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   135 ms  |  spring.beans.instantiate
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   106 ms  |  spring.beans.instantiate
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   98 ms  |  spring.beans.instantiate
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   89 ms  |  spring.beans.instantiate
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   85 ms  |  spring.beans.instantiate
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   81 ms  |  spring.beans.instantiate
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   77 ms  |  spring.boot.application.started
-22:15:12.631 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   71 ms  |  spring.beans.instantiate
+22:22:51.138 INFO  [main] c.e.b.extension.StartupStepAnalyzer - ========== 启动阶段耗时明细（Boot 内置 BufferingApplicationStartup 采集）==========
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   2427 ms  |  spring.context.refresh
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   1134 ms  |  spring.context.beans.post-process
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   948 ms  |  spring.context.beandef-registry.post-process
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   935 ms  |  spring.context.config-classes.parse
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   518 ms  |  spring.boot.webserver.create
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   324 ms  |  spring.boot.application.environment-prepared
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   236 ms  |  spring.beans.instantiate
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   175 ms  |  spring.beans.instantiate
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   167 ms  |  spring.beans.instantiate
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   109 ms  |  spring.boot.application.started
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   84 ms  |  spring.beans.instantiate
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   72 ms  |  spring.beans.instantiate
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   65 ms  |  spring.context.bean-factory.post-process
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   64 ms  |  spring.context.config-classes.enhance
+22:22:51.142 INFO  [main] c.e.b.extension.StartupStepAnalyzer -   61 ms  |  spring.beans.instantiate
 
 ############ 10. 启动总耗时 ############
-22:15:12.543 INFO  [main] com.example.boot.BootApplication - Started BootApplication in 2.992 seconds (process running for 3.598)
+22:22:51.023 INFO  [main] com.example.boot.BootApplication - Started BootApplication in 3.02 seconds (process running for 3.533)
 
 ############ 11. 条件评估报告（自定义 Starter 的匹配结果）############
-22:15:11.785 INFO  [main] c.e.s.a.GreetingAutoConfiguration - [自动装配] 创建 GreetingService，prefix=Hello, suffix=!, names=[dev-world, dev-spring]
+22:22:50.288 INFO  [main] c.e.s.a.GreetingAutoConfiguration - [自动装配] 创建 GreetingService，prefix=Hello, suffix=!, names=[dev-world, dev-spring]
    GreetingAutoConfiguration matched:
    GreetingAutoConfiguration#greetingService matched:
 --- 报告中的 Positive/Negative 摘要 ---

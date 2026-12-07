@@ -972,7 +972,26 @@ unzip -p boot-app/target/boot-app.jar META-INF/spring.factories | grep -E "Envir
 > 当某个扩展点不生效时，除了检查代码，还要检查**构建产物里资源文件是否真的存在**。
 > 本工程后来把"校验 spring.factories 已进入产物"固化进了构建脚本。
 
-### 坑 11：调试时 plink 会杀掉后台进程
+### 坑 11：早期阶段用 SLF4J 打日志会丢失
+
+**现象**：`EnvironmentPostProcessor` 明明执行了（`/actuator/env` 里能看到它注入的
+`demoEnvironmentPostProcessor` PropertySource），但**日志里一行都没有**。
+
+**原因**：`EnvironmentPostProcessor` 在 Environment 准备阶段执行，
+此时 **Logback 的配置还没生效** —— `logging.level.*` 是通过 `application.yml` 生效的，
+而该文件本身也要经过配置加载流程。通过 SLF4J 打出的日志因此被丢弃。
+
+**修复**：早期阶段直接用 `System.out`：
+
+```java
+// ★ 早期阶段必须用 System.out，不能用 log.info
+System.out.println("[EnvironmentPostProcessor] 已注入 PropertySource ...");
+```
+
+Boot 自己解决这个问题的方案是 `DeferredLogFactory`（延迟日志工厂）——
+先缓存日志，等日志系统就绪后再回放。简单场景用 `System.out` 即可。
+
+### 坑 12：调试时 plink 会杀掉后台进程
 
 用 `plink "cmd &"` 启动后台进程，命令返回后**子进程会被一起杀掉**，
 日志文件根本没生成。**必须把启动逻辑写进脚本文件**，用 `nohup ... &` 在脚本内部启动。

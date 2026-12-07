@@ -1,7 +1,5 @@
 package com.example.boot.extension;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.env.EnvironmentPostProcessor;
 import org.springframework.core.env.ConfigurableEnvironment;
@@ -27,8 +25,6 @@ import java.util.Map;
  */
 public class DemoEnvironmentPostProcessor implements EnvironmentPostProcessor {
 
-    private static final Logger log = LoggerFactory.getLogger(DemoEnvironmentPostProcessor.class);
-
     /**
      * 自定义 PropertySource 的名称。名称越靠前（如以 {@code "boot-"} 开头）优先级越高。
      */
@@ -43,10 +39,14 @@ public class DemoEnvironmentPostProcessor implements EnvironmentPostProcessor {
         // 加到最前面 → 优先级最高，会覆盖 application.yml 中的同名配置
         environment.getPropertySources().addFirst(new MapPropertySource(PROPERTY_SOURCE_NAME, props));
 
-        log.info("[EnvironmentPostProcessor] 已注入 PropertySource '{}'，"
-                        + "当前 PropertySource 顺序: {}",
-                PROPERTY_SOURCE_NAME,
-                environment.getPropertySources().stream()
-                        .map(ps -> ps.getName()).toList());
+        // ★ 这里必须用 System.out 而不是 log.info：
+        //   EnvironmentPostProcessor 在 Environment 准备阶段执行，
+        //   此时 Logback 的配置（logging.level.*）尚未生效，
+        //   通过 SLF4J 打出的日志会被丢弃。
+        //   Boot 自己解决这个问题的办法是 DeferredLogFactory（延迟日志），
+        //   简单场景直接用 System.out 即可。
+        System.out.println("[EnvironmentPostProcessor] 已注入 PropertySource '" + PROPERTY_SOURCE_NAME + "'，"
+                + "当前 PropertySource 顺序: "
+                + environment.getPropertySources().stream().map(ps -> ps.getName()).toList());
     }
 }
