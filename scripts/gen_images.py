@@ -318,57 +318,72 @@ def fig5():
 # 图 6：扩展点全景
 # ============================================================
 def fig6():
-    fig, ax = new_ax(12.2, 7.6)
-    ax.text(0.5, 0.968, "Spring Boot 启动扩展点全景（按执行时机排列）",
+    fig, ax = new_ax(12.2, 6.8)
+    ax.text(0.5, 0.965, "Spring Boot 启动扩展点全景（按执行时机排列）",
             ha="center", va="center", fontsize=14.5, fontweight="bold", color=C_MAIN)
 
-    # 时间轴
-    ax.plot([0.055, 0.945], [0.5, 0.5], color=C_BORDER, lw=2.5, zorder=1,
-            solid_capstyle="round")
-    phases = [
-        (0.11, "Environment\n准备阶段", C_GRAY_L, C_GRAY),
-        (0.30, "上下文准备阶段", C_MAIN_L, C_MAIN),
-        (0.50, "容器 refresh 阶段", "#fff2cc", "#bf9000"),
-        (0.70, "Runner 执行阶段", C_PURPLE_L, C_PURPLE),
-        (0.89, "就绪阶段", C_GREEN_L, C_GREEN),
-    ]
-    for x, label, fc, ec in phases:
-        ax.add_patch(Circle((x, 0.5), 0.016, facecolor=ec, edgecolor="white", lw=2, zorder=4))
-        ax.text(x, 0.545, label, ha="center", va="bottom", fontsize=9.6,
-                fontweight="bold", color=ec, linespacing=1.4)
-
-    rows = [
-        (0.355, [
+    # 分五个阶段列，每列一个色带标题 + 该阶段的扩展点
+    stages = [
+        (0.025, 0.185, "① Environment 准备阶段", C_GRAY, C_GRAY_L, [
             ("EnvironmentPostProcessor\nspring.factories 注册\n改 Environment（属性/Profile）", C_GRAY_L, C_GRAY),
-            ("ApplicationContextInitializer\nspring.factories 注册\n改容器结构", C_GRAY_L, C_GRAY),
         ]),
-        (0.215, [
-            ("BeanDefinitionRegistryPostProcessor\n注册 Bean 定义\n（最早期，早于配置类解析）", C_MAIN_L, C_MAIN),
+        (0.225, 0.185, "② 上下文准备阶段", C_MAIN, C_MAIN_L, [
+            ("ApplicationContextInitializer\nspring.factories 注册\n改容器结构", C_MAIN_L, C_MAIN),
+        ]),
+        (0.425, 0.255, "③ 容器 refresh 阶段", "#bf9000", "#fff2cc", [
+            ("BeanDefinitionRegistryPostProcessor\n注册 Bean 定义\n（最早，早于配置类解析）", C_MAIN_L, C_MAIN),
             ("ConfigurationClassPostProcessor\n★ Boot 内置\n解析 @Configuration + 自动装配", C_MAIN_L, C_MAIN),
             ("BeanFactoryPostProcessor\n改 Bean 定义属性\n（如 @Value 占位符替换）", C_MAIN_L, C_MAIN),
         ]),
-        (0.075, [
-            ("BeanPostProcessor\n改 Bean 实例\nAOP 代理在此创建", C_ACCENT_L, C_ACCENT),
-            ("ApplicationListener\n监听各类启动事件\n（@EventListener 亦可）", C_ACCENT_L, C_ACCENT),
-            ("CommandLineRunner / ApplicationRunner\n启动后置任务\n可注入任意 Bean", C_PURPLE_L, C_PURPLE),
+        (0.695, 0.175, "④ Runner 阶段", C_PURPLE, C_PURPLE_L, [
+            ("CommandLineRunner\nApplicationRunner\n启动后置任务，可注入任意 Bean", C_PURPLE_L, C_PURPLE),
         ]),
     ]
 
-    for y, items in rows:
+    for x, w, title, tc, bandc, items in stages:
         n = len(items)
-        w = 0.29
-        gap = 0.022
-        total = n * w + (n - 1) * gap
-        start = 0.5 - total / 2
-        for i, (text, fc, ec) in enumerate(items):
-            x = start + i * (w + gap)
-            box(ax, x, y, w, 0.115, text, fc, ec, fs=8.0)
-            arrow(ax, (x + w / 2, y + 0.115), (x + w / 2, 0.485), "", lw=1.1,
-                  color=ec, ls="--", zorder=1)
+        ih = 0.115
+        gap = 0.02
+        total = n * ih + (n - 1) * gap
+        top = 0.80
+        # 阶段标题
+        ax.add_patch(FancyBboxPatch((x, top), w, 0.055,
+                                    boxstyle="round,pad=0,rounding_size=0.008",
+                                    linewidth=1.5, edgecolor=tc, facecolor=bandc, zorder=2))
+        ax.text(x + w / 2, top + 0.0275, title, ha="center", va="center",
+                fontsize=9.2, fontweight="bold", color=tc, zorder=3)
+        # 扩展点卡片
+        y = top - 0.075
+        for text, fc, ec in items:
+            box(ax, x, y - ih, w, ih, text, fc, ec, fs=7.6)
+            y -= (ih + gap)
 
-    ax.text(0.5, 0.018,
-            "选择原则：能用更晚的扩展点解决，就不要用更早的 —— 越早的扩展点越难调试，且可能破坏其他组件的预期",
-            ha="center", va="center", fontsize=9.3, color=C_ACCENT, style="italic")
+    # ⑤ 就绪阶段：底部横条
+    ax.add_patch(FancyBboxPatch((0.025, 0.145), 0.155, 0.055,
+                                boxstyle="round,pad=0,rounding_size=0.008",
+                                linewidth=1.5, edgecolor=C_GREEN, facecolor=C_GREEN_L, zorder=2))
+    ax.text(0.1025, 0.1725, "⑤ 就绪阶段", ha="center", va="center",
+            fontsize=9.0, fontweight="bold", color=C_GREEN, zorder=3)
+    box(ax, 0.025, 0.005, 0.155, 0.115, "ApplicationReadyEvent\n业务初始化放这里",
+        C_GREEN_L, C_GREEN, fs=7.8)
+
+    # 底部提示：ApplicationListener / BeanPostProcessor 的实际位置说明
+    ax.add_patch(FancyBboxPatch((0.205, 0.005), 0.42, 0.155,
+                                boxstyle="round,pad=0.006,rounding_size=0.01",
+                                linewidth=1.3, edgecolor=C_ACCENT, facecolor="#fffaf6", zorder=1))
+    ax.text(0.415, 0.128, "横跨多个阶段的扩展点", ha="center", fontsize=8.8,
+            fontweight="bold", color=C_ACCENT)
+    ax.text(0.415, 0.068,
+            "BeanPostProcessor    在 Bean 实例化过程中介入\n"
+            "ApplicationListener  可监听任意阶段的启动事件",
+            ha="center", va="center", fontsize=7.8, color="#333333", linespacing=1.7)
+
+    ax.text(0.5, 0.965 - 0.925,
+            "", ha="center", va="center", fontsize=1)
+    ax.text(0.83, 0.075,
+            "选择原则：能用更晚的扩展点解决，\n就不要用更早的 —— 越早的扩展点越难调试，\n且可能破坏其他组件的预期",
+            ha="center", va="center", fontsize=8.8, color=C_ACCENT, style="italic",
+            linespacing=1.8)
 
     save(fig, "06-extension-points.png")
 
