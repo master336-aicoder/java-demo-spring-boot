@@ -1,0 +1,72 @@
+server:
+  # 演示应用统一使用 18081，避免与其他工程冲突
+  port: 18081
+  tomcat:
+    threads:
+      max: 100
+      min-spare: 10
+
+spring:
+  application:
+    name: java-demo-spring-boot
+
+  # ---------------- Profile 多环境配置 ----------------
+  # profile 专属配置：application-dev.yml
+  profiles:
+    active: dev
+
+  # ---------------- 自动装配条件演示 ----------------
+  autoconfigure:
+    exclude:
+      # 排除 JMX 自动注册，减少启动开销
+      - org.springframework.boot.autoconfigure.admin.SpringApplicationAdminJmxAutoConfiguration
+
+  # ---------------- Bean 生命周期观察 ----------------
+  lifecycle:
+    # 优雅停机：等待存量请求处理完成再退出
+    timeout-per-shutdown-phase: 20s
+
+  # ---------------- 类型安全配置 ----------------
+  jackson:
+    default-property-inclusion: non_null
+
+# ---------------- 自定义 Starter 的配置 ----------------
+demo:
+  greeting:
+    prefix: "您好"
+    suffix: "！"
+    enabled: true
+    names:
+      - 张三
+      - 李四
+      - 王五
+
+# ---------------- 应用级配置（演示 setter 注入链路）----------------
+app:
+  lifecycle:
+    injected-value: "value-from-application-yml"
+
+# ---------------- Actuator ----------------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,env,beans,conditions,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+    org.springframework.boot.autoconfigure: INFO
+    # ★ 打开条件评估报告的关键：把自动配置日志级别设为 DEBUG
+    #   报告会打在 org.springframework.boot.autoconfigure.logging 包下
+    org.springframework.boot.autoconfigure.logging: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
+
+# ★ 开启条件评估报告（ConditionEvaluationReport）
+#   等价于命令行 --debug，会打印所有自动配置的匹配/未匹配原因
+debug: true

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>java-demo-spring-boot</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>custom-starter</artifactId>
+    <name>custom-starter</name>
+    <description>自定义 Starter：演示 Spring Boot 3.x 的自动装配机制</description>
+
+    <dependencies>
+        <!--
+          Starter 只依赖 spring-boot-autoconfigure（它已传递 spring-boot 与 spring-context）。
+          条件注解 @ConditionalOnClass / @ConditionalOnMissingBean 都在 autoconfigure 里。
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+        </dependency>
+
+        <!--
+          ★ Starter 编写要点：spring-boot-autoconfigure 不会传递 slf4j-api，
+          如果 Starter 内部要打日志，必须显式声明。
+          实践中通常用 spring-boot-starter-logging 引入完整的日志实现，
+          但对于纯 Starter，用 slf4j-api 就够了（由宿主应用提供实现）。
+        -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+
+        <!--
+          可选依赖：生成 spring-configuration-metadata.json，
+          让 IDE 能对自定义配置项给出补全与类型提示。
+          注意：使用 @ConditionalOnClass 引用它时必须标记 optional，
+          否则消费者的 classpath 上没有该类会导致 ClassNotFoundException。
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>

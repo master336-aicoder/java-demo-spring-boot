@@ -1,0 +1,21 @@
+# ---------------- dev profile 专属配置 ----------------
+# 加载顺序：application.yml 先加载，application-dev.yml 后加载并覆盖同名项
+# 但两者在 PropertySource 中的优先级由 profile 机制保证：
+# profile 专属文件的优先级 高于 application.yml
+
+demo:
+  greeting:
+    # dev 环境覆盖为英文
+    prefix: "Hello"
+    suffix: "!"
+    names:
+      - "dev-world"
+      - "dev-spring"
+
+logging:
+  level:
+    com.example: DEBUG
+
+app:
+  profile-specific:
+    value: "来自 application-dev.yml"

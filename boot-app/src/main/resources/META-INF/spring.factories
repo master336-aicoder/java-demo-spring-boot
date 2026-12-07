@@ -1,0 +1,19 @@
+# ===================================================================
+# Spring Boot 3.2 扩展点注册文件
+#
+# 这些扩展点无法用 @Component 生效（因为它们需要在容器 refresh 之前参与），
+# 必须通过本文件注册。
+#
+# 注意：Spring Boot 3.x 起，EnableAutoConfiguration 相关的注册已迁移到
+# META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports，
+# 但 EnvironmentPostProcessor / ApplicationContextInitializer / ApplicationListener
+# 仍然使用 spring.factories。
+# ===================================================================
+
+# 环境后置处理器：在 Environment 创建后、上下文 refresh 前执行
+org.springframework.boot.env.EnvironmentPostProcessor=\
+com.example.boot.extension.DemoEnvironmentPostProcessor
+
+# 上下文初始化器：在容器创建后、refresh 前执行
+org.springframework.context.ApplicationContextInitializer=\
+com.example.boot.extension.DemoContextInitializer
